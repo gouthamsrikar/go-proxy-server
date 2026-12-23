@@ -1,4 +1,6 @@
-FROM golang:1.24-alpine AS builder
+
+# Build stage
+FROM golang:1.27.3-alpine AS builder
 
 WORKDIR /app
 
@@ -9,6 +11,7 @@ COPY proxy.go .
 
 RUN CGO_ENABLED=0 GOOS=linux go build -o proxy proxy.go
 
+# Runtime stage
 FROM alpine:latest
 
 WORKDIR /app
