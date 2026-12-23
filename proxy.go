@@ -10,9 +10,20 @@ import (
 )
 
 func main() {
-	target, err := url.Parse("https://api.example.com")
+	// target, err := url.Parse("https://api.example.com")
+	// if err != nil {
+	// 	log.Fatal(err)
+	// }
+
+	upstreamURL := os.Getenv("UPSTREAM_URL")
+
+	if upstreamURL == "" {
+	    log.Fatal("UPSTREAM_URL environment variable is required")
+	}
+	
+	target, err := url.Parse(upstreamURL)
 	if err != nil {
-		log.Fatal(err)
+	    log.Fatal("Invalid UPSTREAM_URL: ", err)
 	}
 
 	proxy := httputil.NewSingleHostReverseProxy(target)
