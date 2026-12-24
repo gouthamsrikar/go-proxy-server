@@ -20,7 +20,7 @@ func main() {
 	if upstreamURL == "" {
 	    log.Fatal("UPSTREAM_URL environment variable is required")
 	}
-	
+
 	target, err := url.Parse(upstreamURL)
 	if err != nil {
 	    log.Fatal("Invalid UPSTREAM_URL: ", err)
@@ -67,10 +67,10 @@ func main() {
 			resp.Header,
 		)
 
-		// resp.Header.Set(
-		// 	"Access-Control-Allow-Origin",
-		// 	"https://your-project.web.app",
-		// )
+		resp.Header.Set(
+			"Access-Control-Allow-Origin",
+			upstreamURL,
+		)
 		resp.Header.Set(
 			"Access-Control-Allow-Methods",
 			"GET, POST, PUT, DELETE, OPTIONS, PATCH",
@@ -103,10 +103,10 @@ func main() {
 			r.Header,
 		)
 
-		// w.Header().Set(
-		// 	"Access-Control-Allow-Origin",
-		// 	"https://your-project.web.app",
-		// )
+		w.Header().Set(
+			"Access-Control-Allow-Origin",
+			upstreamURL,
+		)
 		w.Header().Set(
 			"Access-Control-Allow-Methods",
 			"GET, POST, PUT, DELETE, OPTIONS, PATCH",
